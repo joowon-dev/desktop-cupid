@@ -114,7 +114,10 @@ notifyutil -p cupid.eval     # CUPID_EVAL 의 JS 를 렌더러에서 돌린다. 
 ## 지금 열려 있는 것
 - **윈도우 셸은 컴파일만 했다.** 클릭 통과·키보드·한글 입력·자격 증명 관리자·트레이 메뉴 모두 실제 윈도우에서 봐야 한다.
   트리처럼 CI 러너에서 돌리는 `smoke.ps1` 은 아직 없다.
-- **배포 전**: GitHub 저장소·CI 릴리스·공증·받는 곳 페이지(쪽지가 DB 에 그대로 저장된다는 고지 포함)·사이트 `kit/` 데모가 없다.
+- **배포(v1.0.0, 2026-11-28)**: 저장소 `joowon-dev/desktop-cupid`, 태그를 밀면 CI 가 릴리스를 만들고 **맥은 `./mac/notarize.sh` 로
+  만든 공증본으로 덮어쓴다**(`gh release upload --clobber`). 버전은 세 군데다: `package.json`, `mac/Info.plist`, `windows/DesktopCupid.csproj`.
+  받는 곳은 사이트 `~/joowonkoh-dev` 의 `/playground/desktop-cupid`(PR #143 — **머지는 주인이 정한다**). 파일은 사이트의
+  `public/downloads/DesktopCupid-*` 에 두고, 페이지 데모는 `kit/` 의 앱 코드 사본으로 돈다(서버에 안 붙는다).
 - 맥에서 진짜 마우스로 활을 당겨 본 적이 없다. 처음 켰을 때 이름 카드가 키보드를 받으려고 앱을 앞으로 낸다.
 - 화면에 꽂힌 화살이 많으면 서로 겹친다(60px 띄우기는 촉 끝만 본다, 화살은 150px).
 - 가입에 막는 것이 없다(누구나 계정을 무한정 만들 수 있다). 사람이 늘면 하루 가입 수 제한이나 캡차 대신 기기 단위 제한을 생각할 것.
