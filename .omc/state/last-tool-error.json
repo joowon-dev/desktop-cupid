@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"npm init -y >/dev/null && npm i -D vitest@^2.1.8 >/dev/null 2>&1; npm i @supabase/supabase-js >/dev/null 2>&1; ls node_modules/@supabase/supabase-js/dist/umd/ ; cat > /private/tmp/claude-5...",
+  "error": "Exit code 1\nsupabase.js\nnode:internal/modules/esm/resolve:275\n    throw new ERR_MODULE_NOT_FOUND(\n          ^\n\nError [ERR_MODULE_NOT_FOUND]: Cannot find module '/Users/kohjoowon/desktop-app/desktop-cupid/node_modules/@supabase/supabase-js/dist/main/index.js' imported from /private/tmp/claude-501/-Users-kohjoowon-desktop-app/519ac868-b916-4b43-bc07-7e8bdeda2e2a/scratchpad/rt.mjs\n    at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n    at moduleResolve (node:internal/modules/esm/re...",
+  "timestamp": "2026-11-28T10:47:06.076Z",
+  "retry_count": 1
+}

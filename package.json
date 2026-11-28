@@ -1,0 +1,18 @@
+{
+  "name": "desktop-cupid",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "쪽지를 활로 쏘면 친구 바탕화면에 세기만큼 깊이 꽂힌다 — 누르면 펼쳐진다 (맥·윈도우)",
+  "scripts": {
+    "start": "./mac/build.sh && { pkill -f MacOS/DesktopCupid || true; } && while pgrep -f MacOS/DesktopCupid >/dev/null; do sleep 0.2; done && open 'dist/mac/Desktop Cupid.app'",
+    "build:mac": "./mac/build.sh --zip",
+    "vendor": "cp node_modules/@supabase/supabase-js/dist/umd/supabase.js src/vendor/supabase.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "vitest": "^2.1.9"
+  }
+}
