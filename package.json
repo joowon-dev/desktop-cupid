@@ -1,6 +1,6 @@
 {
   "name": "desktop-cupid",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "쪽지를 활로 쏘면 친구 바탕화면에 세기만큼 깊이 꽂힌다 — 누르면 펼쳐진다 (맥·윈도우)",
