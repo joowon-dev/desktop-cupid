@@ -116,7 +116,7 @@ notifyutil -p cupid.eval     # CUPID_EVAL 의 JS 를 렌더러에서 돌린다. 
   트리처럼 CI 러너에서 돌리는 `smoke.ps1` 은 아직 없다.
 - **배포(v1.0.0, 2026-11-28)**: 저장소 `joowon-dev/desktop-cupid`, 태그를 밀면 CI 가 릴리스를 만들고 **맥은 `./mac/notarize.sh` 로
   만든 공증본으로 덮어쓴다**(`gh release upload --clobber`). 버전은 세 군데다: `package.json`, `mac/Info.plist`, `windows/DesktopCupid.csproj`.
-  받는 곳은 사이트 `~/joowonkoh-dev` 의 `/playground/desktop-cupid`(PR #143 — **머지는 주인이 정한다**). 파일은 사이트의
+  받는 곳은 사이트 `~/joowonkoh-dev` 의 `/playground/desktop-cupid`(PR #143, 2026-11-28 머지). 파일은 사이트의
   `public/downloads/DesktopCupid-*` 에 두고, 페이지 데모는 `kit/` 의 앱 코드 사본으로 돈다(서버에 안 붙는다).
 - 맥에서 진짜 마우스로 활을 당겨 본 적이 없다. 처음 켰을 때 이름 카드가 키보드를 받으려고 앱을 앞으로 낸다.
 - 화면에 꽂힌 화살이 많으면 서로 겹친다(60px 띄우기는 촉 끝만 본다, 화살은 150px).
