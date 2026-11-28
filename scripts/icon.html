@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}svg{display:block}</style>
+<div id="root"></div>
+<script>
+// 앱 아이콘과 메뉴바 아이콘 — 화살이 꿰뚫은 하트.
+//   icon.html        → 앱 아이콘(분홍 판 위의 흰 하트와 금빛 화살)
+//   icon.html?tray   → 메뉴바 아이콘(검정 실루엣 — macOS 가 색을 입힌다)
+const tray = location.search.includes('tray')
+const size = Number(new URLSearchParams(location.search).get('size')) || innerWidth
+const heart = 'M512 820 C 300 680 190 560 190 420 C 190 300 280 230 375 230 C 440 230 490 265 512 320 C 534 265 584 230 649 230 C 744 230 834 300 834 420 C 834 560 724 680 512 820 Z'
+const shaft = (stroke, w) => `<line x1="170" y1="800" x2="850" y2="250" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"/>`
+const head = (fill) => `<path d="M890 215 L800 236 L846 262 L862 305 Z" fill="${fill}"/>`
+const fletch = (fill) => `<path d="M170 800 L120 790 L150 760 L210 770 Z M170 800 L180 850 L210 820 L200 760 Z" fill="${fill}"/>`
+document.getElementById('root').innerHTML = tray
+  ? `<svg width="${size}" height="${size}" viewBox="90 180 840 700">
+       <path d="${heart}" fill="none" stroke="#000" stroke-width="70" stroke-linejoin="round"/>
+       ${shaft('#000', 46)}${head('#000')}${fletch('#000')}
+     </svg>`
+  : `<svg width="${size}" height="${size}" viewBox="0 0 1024 1024">
+       <defs>
+         <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb0"/><stop offset="1" stop-color="#e0174f"/></linearGradient>
+         <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7d98d"/><stop offset="1" stop-color="#c9973a"/></linearGradient>
+       </defs>
+       <rect x="80" y="80" width="864" height="864" rx="200" fill="url(#bg)"/>
+       ${shaft('url(#gold)', 30)}
+       <path d="${heart}" fill="#fffaf5"/>
+       <clipPath id="front"><rect x="772" y="0" width="300" height="1024"/></clipPath>
+       <g clip-path="url(#front)">${shaft('url(#gold)', 30)}</g>
+       ${head('#fff3f7')}${fletch('#fffaf5')}
+     </svg>`
+</script>
