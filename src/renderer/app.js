@@ -408,6 +408,10 @@ function showQuiver() {
 /** 들어온 쪽지 하나. 화면에 꽂거나 화살통에 넣는다. */
 function receive(note, opts) {
   if (!note || note.opened || note.to !== me?.id) return
+  // 나를 코드로 맺은 사람은 내 목록에 아직 없다 — 그 사람의 화살이 오면 목록을 다시 받는다.
+  if (!friends.some((f) => f.id === note.from)) {
+    server.friends().then((list) => { friends = list; updateMenu() }, () => {})
+  }
   const where = inbox.add(note)
   if (where === 'new') land(note, opts)
   showQuiver()
@@ -452,13 +456,19 @@ async function refill() {
   if (refilling || !me) return
   refilling = true
   try {
+    server.friends().then((list) => { friends = list; updateMenu() }, () => {})
     const list = await server.unread()
+    // 화면에 자리가 있는 만큼만 하나씩 날아 들어오고, 나머지는 곧장 화살통으로.
     let delay = 0
+    let free = 20 - inbox.visible().length
     for (const note of list) {
       if (inbox.has(note.id)) continue
-      const quietly = inbox.visible().length >= 20
-      setTimeout(() => receive(note, { quiet: quietly }), delay)
-      if (!quietly) delay += 380
+      if (free-- > 0) {
+        setTimeout(() => receive(note), delay)
+        delay += 380
+      } else {
+        setTimeout(() => receive(note), delay)
+      }
     }
   } catch (e) {
     online = false
@@ -539,7 +549,9 @@ shell.onRoom((next) => {
 shell.onMenu((action, arg) => {
   switch (action) {
     case 'shoot': return me ? composeCard(arg) : welcomeCard()
-    case 'friends': return friendsCard()
+    case 'friends':
+      if (!me) return welcomeCard()
+      return server.friends().then((list) => { friends = list; updateMenu() }, () => {}).then(friendsCard)
     case 'recovery': return me ? recoveryCard() : welcomeCard('restore')
     case 'delete': return deleteCard()
     case 'sound':
